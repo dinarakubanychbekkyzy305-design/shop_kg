@@ -1,0 +1,34 @@
+<!-- phones/templates/phones/phone_list.html -->
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h1>Список телефонов</h1>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    {% for phone in phones %}
+    <div style="border: 1px solid #ccc; padding: 10px; width: 250px;">
+        <!-- Картинка -->
+        {% if phone.image %}
+        <img src="{{ phone.image.url }}" alt="{{ phone.model }}" style="width: 100%; height: auto;">
+        {% else %}
+        <img src="{% static 'no-image.png' %}" alt="Нет изображения" style="width: 100%; height: auto;">
+        {% endif %}
+
+        <!-- Информация о телефоне -->
+        <h2>{{ phone.brand }} {{ phone.model }}</h2>
+        <p><strong>Цена:</strong> ${{ phone.price }}</p>
+        <p><strong>Батарея:</strong> {{ phone.battery }}</p>
+        <p><strong>RAM:</strong> {{ phone.ram }}</p>
+        <p><strong>Память:</strong> {{ phone.storage }}</p>
+        <p><strong>Камера:</strong> {{ phone.camera }}</p>
+        <p><strong>Дисплей:</strong> {{ phone.display }}</p>
+        <p><strong>OS:</strong> {{ phone.os }}</p>
+        <p><strong>Описание:</strong> {{ phone.description }}</p>
+    </div>
+    {% empty %}
+    <p>Телефонов пока нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}

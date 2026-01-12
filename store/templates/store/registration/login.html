@@ -1,0 +1,8 @@
+<div class="container mt-5">
+    <h2>Вход</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-dark">Войти</button>
+    </form>
+</div>

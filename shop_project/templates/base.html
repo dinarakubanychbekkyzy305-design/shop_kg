@@ -1,0 +1,5 @@
+{% for phone in phones %}
+    <h2>{{ phone.name }}</h2>
+    <p>{{ phone.price }}</p>
+    <img src="{{ phone.image.url }}" alt="{{ phone.name }}">
+{% endfor %}
